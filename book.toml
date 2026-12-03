@@ -1,0 +1,22 @@
+[book]
+title = "Harness Engineering 101 한국어판"
+description = "LLM 에이전트가 어떻게 동작하는지 작은 파이썬 하네스를 만들며 살펴봅니다."
+authors = ["Isuru Wijesiri"]
+language = "ko"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "ayu"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
+
+[output.html.fold]
+enable = true
+level = 1
