@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate every figure in this folder. Run from blogs/diagrams/."""
+"""이 폴더의 모든 그림을 다시 만든다. blogs/diagrams/에서 실행한다."""
 import subprocess
 import sys
 from pathlib import Path

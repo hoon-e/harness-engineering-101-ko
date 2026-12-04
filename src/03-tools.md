@@ -103,7 +103,7 @@ TOOLS = [                                            # NEW: the menu
 ]
 
 def execute_tool(name, args):                        # NEW: the dispatch
-    """Map the model's JSON request to a real function call."""
+    """모델의 JSON 요청을 실제 함수 호출로 연결한다."""
     try:
         if name == "read_file":
             return open(args["path"]).read()

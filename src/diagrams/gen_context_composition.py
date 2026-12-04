@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Chapter 6 figure: what actually fills a coding agent's context window
-in a long session (illustrative proportions).
+"""6장 그림. 긴 코딩 에이전트 세션에서 컨텍스트 윈도우를
+채우는 항목을 보여 준다. 비중은 설명을 위한 예시다.
 
-Regenerate: python3 gen_context_composition.py
+다시 만들기: python3 gen_context_composition.py
 """
 import matplotlib
 matplotlib.use("Agg")

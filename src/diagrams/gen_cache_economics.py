@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Chapter 5 figure: cumulative input-token cost of an agent turn,
-with and without prefix caching.
+"""5장 그림. 접두사 캐싱을 적용했을 때와 적용하지 않았을 때
+에이전트 한 턴의 누적 입력 토큰 비용을 비교한다.
 
-Model of the turn: the array starts at BASE tokens and grows by
-GROWTH tokens per round (one tool call + result). Without caching every
-round bills its full array. With caching, previously-seen prefix tokens
-bill at CACHE_PRICE of full price (cache-write surcharge ignored for
-clarity; it does not change the picture).
+배열은 BASE 토큰에서 시작해 라운드마다 GROWTH 토큰씩 늘어난다.
+라운드마다 도구 호출과 실행 결과가 한 쌍씩 추가된다.
+캐싱을 쓰지 않으면 라운드마다 배열 전체를 정상 요금으로 처리한다.
+캐싱을 쓰면 캐시된 접두사 토큰은 정상 요금의 CACHE_PRICE만 청구한다.
+보기 쉽게 캐시 쓰기 할증은 계산에서 생략했다. 그래프의 전체 경향은 같다.
 
-Regenerate: python3 gen_cache_economics.py
+다시 만들기: python3 gen_cache_economics.py
 """
 import matplotlib
 matplotlib.use("Agg")

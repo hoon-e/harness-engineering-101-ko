@@ -4,7 +4,11 @@
 >
 > [영어 원서](https://isuruwijesiri.com/harness-engineering-101/) · [원본 저장소](https://github.com/IsuruMaduranga/harness-engineering-101) · [공개 허락](https://github.com/IsuruMaduranga/harness-engineering-101/issues/2#issuecomment-6577083238) · [본문 CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) · [예제 코드 MIT](https://github.com/IsuruMaduranga/harness-engineering-101/blob/745c4338c3bcc08b98fcb701420b078336a97b31/LICENSE-CODE)
 
-LLM 에이전트가 어떻게 동작하는지 실습용 파이썬 하네스를 만들며 살펴보는 책입니다. [들어가며와 전체 목차](src/introduction.md)에서 시작할 수 있습니다.
+**한국어판 번역·검수** [hoon-e](https://github.com/hoon-e). 공개된 번역은 번역자가 원문과 대조하며 검수하고 있습니다.
+
+LLM 에이전트가 어떻게 동작하는지 실습용 파이썬 하네스를 만들며 살펴보는 책입니다.
+
+**[GitHub에서 한국어판 읽기](src/introduction.md)**
 
 ## 학습 자료
 
@@ -22,7 +26,7 @@ LLM 에이전트가 어떻게 동작하는지 실습용 파이썬 하네스를 �
 mdbook serve --open
 ```
 
-`mdbook build`로 정적 사이트를 `book/`에 생성할 수 있습니다. 파이썬 예제와 원본 그림은 각각 [`src/harness/`](src/harness/)와 [`src/diagrams/`](src/diagrams/)에 있습니다.
+`mdbook build`로 정적 사이트를 `book/`에 생성할 수 있습니다. 파이썬 예제와 원본 그림은 각각 [`src/harness/`](src/harness/)와 [`src/diagrams/`](src/diagrams/)에 있습니다. 예제의 설명용 docstring은 한국어로 옮겼습니다.
 
 ## 라이선스
 

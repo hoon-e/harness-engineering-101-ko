@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Harness Engineering 101 — the complete toy harness.
+"""Harness Engineering 101 — 실습용 하네스 완성본.
 
-Every chapter's patch, in one runnable file:
-  ch 1  the messages array; sessions are files
-  ch 3  tools = schemas + a dispatch table
-  ch 4  the agent loop over stop_reason
-  ch 5  cache breakpoints; append-only array
-  ch 6  tool-result truncation; memory file injection
-  ch 7  subagents = the loop over a fresh array
-  ch 8  a steering queue drained into user-side messages
-  ch 9  background tasks + completion notices
-  ch 12 request capture (HARNESS_DEBUG=1) + cache vital sign
-  ch 13 reflexes: protected paths, read-before-write, approval gate
+각 장에서 추가한 기능을 실행 가능한 파일 하나에 담았다.
+  1장   메시지 배열과 파일에 저장하는 세션
+  3장   도구 스키마와 디스패치 테이블
+  4장   stop_reason에 따라 동작하는 에이전트 루프
+  5장   캐시 중단점과 끝에만 덧붙이는 배열
+  6장   도구 실행 결과의 길이 제한과 메모리 파일 주입
+  7장   새 배열에서 루프를 돌리는 서브에이전트
+  8장   사용자 역할의 메시지에 알림을 넣는 스티어링 큐
+  9장   백그라운드 작업과 완료 알림
+  12장  요청 캡처(HARNESS_DEBUG=1)와 캐시 사용량 지표
+  13장  반사 신경: 보호 경로, 수정 전 읽기, 권한 검사
 
-Zero dependencies. ANTHROPIC_API_KEY required.
-Usage: python3 harness.py [session.json]
+외부 의존성은 없다. 환경 변수 ANTHROPIC_API_KEY가 필요하다.
+실행: python3 harness.py [session.json]
 """
 import json
 import os
@@ -151,7 +151,7 @@ PROTECTED = (".env", ".ssh", "id_rsa", ".aws/credentials")
 READ_STATE = {}                    # path -> mtime when the model last read it
 
 def gate(name, args):
-    """Deterministic checks + human approval. Returns error string or None."""
+    """정해진 규칙을 검사하고 필요하면 사람에게 승인을 받는다. 오류 문자열이나 None을 반환한다."""
     path = args.get("path", "")
     if name in ("write_file", "edit_file"):
         if any(p in path for p in PROTECTED):

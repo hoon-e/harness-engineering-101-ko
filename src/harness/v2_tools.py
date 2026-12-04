@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Harness v2: tools. A menu of functions + a dispatch table.
+"""하네스 v2. 함수 목록과 디스패치 테이블로 도구를 연결한다.
 
-Chapter 3 of Harness Engineering 101.
-Handles ONE tool call per user turn (the limitation chapter 4 fixes).
+Harness Engineering 101의 3장 예제다.
+한 사용자 턴에 도구 호출 한 건만 처리한다. 4장에서 이 제약을 해결한다.
 """
 import json
 import os
@@ -41,7 +41,7 @@ def call_llm(messages):
 
 
 def execute_tool(name, args):                        # NEW: the dispatch
-    """Map the model's JSON request to a real function call."""
+    """모델의 JSON 요청을 실제 함수 호출로 연결한다."""
     try:
         if name == "read_file":
             return open(args["path"]).read()

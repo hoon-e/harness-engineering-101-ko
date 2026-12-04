@@ -27,7 +27,7 @@ python3 harness.py mysession.json
 |---|---|---|---|
 | 파일 상단 | 시스템 프롬프트 | 2, 8 | 프롬프트에서 두뇌에 알림 규칙을 알려 준다. |
 | 도구 목록 | 스키마 | 3 | 몸이 쓸 수 있게 내놓은 모든 도구를 JSON으로 표현한다. |
-| `call_llm` | API 통신, `cache_control`, 디버그 기록, 사용량 출력 | 1, 5, 12 | POST 한 번으로 호출한다. 안정적인 접두부 끝에 캐시 중단점을 두고, 송수신 바이트는 디스크에 남기며, 사용량은 화면에 띄운다. |
+| `call_llm` | API 통신, `cache_control`, 디버그 기록, 사용량 출력 | 1, 5, 12 | POST 한 번으로 호출한다. 안정적인 접두사 끝에 캐시 중단점을 두고, 송수신 바이트는 디스크에 남기며, 사용량은 화면에 띄운다. |
 | `REMINDERS`, `remind`, `drain_reminders_into` | 스티어링 큐 | 8 | 몸에서 생긴 이벤트를 문장으로 만들어 배열 끝에 붙인다. |
 | `TASKS`, `start_background` | 작업 등록부 | 9 | 도구 호출이 끝나도 작업은 계속되고, 완료되면 알림이 돌아온다. |
 | `PROTECTED`, `READ_STATE`, `gate` | 반사 계층 | 13 | 규칙에 걸리면 확률 1로 거부한다. 위험한 명령은 사람에게 승인 여부를 묻는다. |
@@ -57,7 +57,7 @@ python3 harness.py mysession.json
 
 ## 실습 예제에서 실무 하네스로
 
-이 코드를 실무에 쓴다면 보통 다음 순서로 빈틈을 메우게 된다. 재시도와 요청 한도(부록 D), 토큰 계산과 압축(6장), 모드와 권한 승인 기억 기능이 있는 권한 모델(13장과 부록 C), 사람이 중간 응답을 볼 수 있는 스트리밍(부록 D), 비용을 고려한 모델 라우팅(부록 A), 배열이 의도대로 구성되는지 확인하는 테스트(12장)다. 어느 기능을 추가해도 뼈대는 같다. 나는 실제 제품에서 같은 형태로 세 번 만들어 봤다. MI Copilot, Ballerina용 WSO2 BI Copilot, 그리고 다른 런타임에서 Claude Code의 동작을 처음부터 재구현한 [One Code](https://github.com/IsuruMaduranga/one-code)다. One Code는 여기 나온 뼈대를 실무 규모로 구현한 사례다. 세 제품 모두 배열, 루프, 디스패치 테이블, 큐, 권한 검사로 이루어진 뼈대를 가진다.
+이 코드를 실무에 쓴다면 보통 다음 순서로 빈틈을 메우게 된다. 재시도와 속도 제한(부록 D), 토큰 계산과 압축(6장), 모드와 권한 승인 기억 기능이 있는 권한 모델(13장과 부록 C), 사람이 중간 응답을 볼 수 있는 스트리밍(부록 D), 비용을 고려한 모델 라우팅(부록 A), 배열이 의도대로 구성되는지 확인하는 테스트(12장)다. 어느 기능을 추가해도 뼈대는 같다. 나는 실제 제품에서 같은 형태로 세 번 만들어 봤다. MI Copilot, Ballerina용 WSO2 BI Copilot, 그리고 다른 런타임에서 Claude Code의 동작을 처음부터 재구현한 [One Code](https://github.com/IsuruMaduranga/one-code)다. One Code는 여기 나온 뼈대를 실무 규모로 구현한 사례다. 세 제품 모두 배열, 루프, 디스패치 테이블, 큐, 권한 검사로 이루어진 뼈대를 가진다.
 
 ## 맺음말
 
@@ -72,4 +72,4 @@ python3 harness.py mysession.json
 *부록: [A. 하네스 하나, 여러 두뇌](appendix-a-one-harness-many-brains.md) ·
 [B. 워크트리와 격리](appendix-b-worktrees-and-isolation.md) ·
 [C. 실행 모드와 계획 모드](appendix-c-modes-and-plan-mode.md) ·
-[D. 재시도, 요청 한도, 스트리밍](appendix-d-retries-rate-limits-streaming.md)*
+[D. 재시도, 속도 제한, 스트리밍](appendix-d-retries-rate-limits-streaming.md)*

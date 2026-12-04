@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Harness v3: the agent loop. Call, execute, append, repeat.
+"""하네스 v3. 모델 호출, 도구 실행, 배열에 결과 추가를 반복한다.
 
-Chapter 4 of Harness Engineering 101.
+Harness Engineering 101의 4장 예제다.
 """
 import json
 import os
@@ -66,7 +66,7 @@ def execute_tool(name, args):
 
 
 def run_turn(messages):
-    """One user turn = as many model/tool rounds as the task needs."""
+    """한 사용자 턴에서 작업에 필요한 만큼 모델과 도구를 주고받는다."""
     for _ in range(MAX_ROUNDS):                      # NEW: the agent loop
         reply = call_llm(messages)
         messages.append({"role": "assistant", "content": reply["content"]})

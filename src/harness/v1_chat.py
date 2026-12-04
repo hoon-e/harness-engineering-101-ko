@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Harness v1: a chat loop. The array IS the conversation.
+"""하네스 v1. 채팅 루프에서 배열 자체가 대화 기록이다.
 
-Chapter 1 of Harness Engineering 101.
-Requires: ANTHROPIC_API_KEY in the environment. Zero dependencies.
+Harness Engineering 101의 1장 예제다.
+환경 변수 ANTHROPIC_API_KEY가 필요하다. 외부 의존성은 없다.
 """
 import json
 import os

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Harness v4: subagents. The agent loop, called as a function.
+"""하네스 v4. 에이전트 루프를 함수로 호출해 서브에이전트를 실행한다.
 
-Chapter 7 of Harness Engineering 101.
+Harness Engineering 101의 7장 예제다.
 """
 import json
 import os
@@ -89,7 +89,7 @@ def execute_tool(name, args, allow_agent):
 
 
 def run_loop(messages, tools, system, quiet=False, allow_agent=False):
-    """Chapter 4's agent loop, now reusable. Returns the final text."""
+    """4장의 에이전트 루프를 재사용한다. 모델의 최종 텍스트를 반환한다."""
     final_text = ""
     for _ in range(MAX_ROUNDS):
         reply = call_llm(messages, tools, system)
@@ -119,7 +119,7 @@ def run_loop(messages, tools, system, quiet=False, allow_agent=False):
 
 
 def run_subagent(task):
-    """A subagent IS the agent loop, run over a fresh array."""
+    """서브에이전트는 새 배열로 실행하는 에이전트 루프다."""
     sub_messages = [{"role": "user", "content": task}]     # fresh world
     final_text = run_loop(sub_messages, tools=SUB_TOOLS,
                           system=SUB_SYSTEM, quiet=True)

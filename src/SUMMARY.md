@@ -43,7 +43,7 @@
 - [A. 하네스 하나, 여러 두뇌](appendix-a-one-harness-many-brains.md)
 - [B. 워크트리와 격리](appendix-b-worktrees-and-isolation.md)
 - [C. 실행 모드와 계획 모드](appendix-c-modes-and-plan-mode.md)
-- [D. 재시도, 요청 한도, 스트리밍](appendix-d-retries-rate-limits-streaming.md)
+- [D. 재시도, 속도 제한, 스트리밍](appendix-d-retries-rate-limits-streaming.md)
 
 # 한국어판 학습 자료
 
